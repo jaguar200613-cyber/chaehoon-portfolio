@@ -388,6 +388,7 @@
     for (const el of textNodes) {
       const key = el.dataset.i18n;
       el.textContent = language === 'en' ? (en[key] ?? originals.get(el)) : originals.get(el);
+      if (key === 'insight4Title') { const name = language === 'en' ? 'Kimjakga TV' : '김작가TV'; const value = el.textContent; if (value.endsWith(name)) { el.textContent = value.slice(0,-name.length); const unit = document.createElement('span'); unit.style.cssText = 'display:inline-block;white-space:nowrap;word-break:keep-all'; unit.textContent = name; el.appendChild(unit); } }
     }
     for (const el of htmlNodes) {
       const key = el.dataset.i18nHtml;
